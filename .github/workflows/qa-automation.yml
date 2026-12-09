@@ -3,9 +3,13 @@ name: OrangeHRM QA Automation
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - feature/search-employee
+
   pull_request:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   test:
