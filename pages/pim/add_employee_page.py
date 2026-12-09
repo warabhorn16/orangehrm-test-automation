@@ -26,6 +26,13 @@ class CreateLoginDetailsComponent:
     def __init__(self, page):
         self.page = page
 
+        # Locators - Page Information
+        self.page_heading = page.get_by_role(
+            "heading",
+            name="Add Employee",
+            exact=True
+        )
+
         # Locators - Create Login Details
         self.create_login_details_checkbox = page.locator(
             ".oxd-switch-wrapper input[type='checkbox']"
@@ -162,6 +169,7 @@ class CreateLoginDetailsComponent:
 
     def get_password_strength(self):
         return self.password_strength.inner_text()
+    
 
 
 class AddEmployeePage(BasePage):
@@ -172,6 +180,13 @@ class AddEmployeePage(BasePage):
 
     def __init__(self, page):
         super().__init__(page)
+
+         # Locators - Page Information
+        self.page_heading = page.get_by_role(
+            "heading",
+            name="Add Employee",
+            exact=True
+        )
 
         # Components
         self.create_login_details = CreateLoginDetailsComponent(page)
@@ -266,6 +281,11 @@ class AddEmployeePage(BasePage):
 
     def click_cancel(self):
         self.click(self.cancel_button)
+
+
+    # Getters - page_heading
+    def is_page_heading_visible(self):
+        return self.page_heading.is_visible()
 
     # Getters - Validation Errors
     def get_first_name_error(self):
