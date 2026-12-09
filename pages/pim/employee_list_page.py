@@ -1,12 +1,19 @@
+
 from pages.base_page import BasePage
+
 
 class EmployeeListPage(BasePage):
 
-
+    # ==============================
     # Expected Messages
+    # ==============================
+
     NO_RECORDS_MESSAGE = "No Records Found"
 
+    # ==============================
     # Expected Table Columns
+    # ==============================
+
     TABLE_COLUMNS = [
         "Id",
         "First (& Middle) Name",
@@ -17,6 +24,10 @@ class EmployeeListPage(BasePage):
         "Supervisor",
         "Actions",
     ]
+
+    # ==============================
+    # Constructor
+    # ==============================
 
     def __init__(self, page):
         super().__init__(page)
@@ -76,14 +87,25 @@ class EmployeeListPage(BasePage):
 
         # Search & Reset Buttons
         self.search_button = page.get_by_role(
-            "button", name="Search"
+            "button",
+            name="Search"
         )
 
         self.reset_button = page.get_by_role(
-            "button", name="Reset"
+            "button",
+            name="Reset"
         )
 
+        # Add Button
+        self.add_button = page.get_by_role(
+            "button",
+            name="Add"
+        )
+
+        # ==============================
         # Locators - Employee Table
+        # ==============================
+
         self.employee_table = page.get_by_role("table")
 
         self.employee_table_headers = (
@@ -94,12 +116,18 @@ class EmployeeListPage(BasePage):
             ".oxd-table-body [role='row']"
         )
 
+        # ==============================
         # Locators - Row Controls
+        # ==============================
+
         self.employee_checkboxes = (
             self.employee_rows.locator("input[type='checkbox']")
         )
 
+        # ==============================
         # Locators - Pagination
+        # ==============================
+
         self.pagination = page.get_by_role(
             "navigation",
             name="Pagination Navigation"
@@ -115,41 +143,155 @@ class EmployeeListPage(BasePage):
             ).last
         )
 
+        # ==============================
         # Locators - Empty State
-        self.no_records_message = page.locator(
-            ".orangehrm-paper-container "
-            ".orangehrm-horizontal-padding "
-            ".oxd-text.oxd-text--span"
-        ).filter(
-            has_text=self.NO_RECORDS_MESSAGE
+        # ==============================
+
+        self.no_records_message = (
+            page.locator(
+                ".orangehrm-paper-container "
+                ".orangehrm-horizontal-padding "
+                ".oxd-text.oxd-text--span"
+            )
+            .filter(has_text=self.NO_RECORDS_MESSAGE)
         )
 
+        # ==============================
         # Locators - Records Information
+        # ==============================
+
         self.records_found = page.get_by_text(
             "Records Found"
         )
 
-    # Actions - Search Form
+        # ==============================
+        # Locators - Autocomplete
+        # ==============================
+
+        self.employee_name_autocomplete = page.locator(
+            ".oxd-autocomplete-dropdown"
+        )
+
+        self.employee_name_suggestions = page.locator(
+            ".oxd-autocomplete-option"
+        )
+
+    # ==============================
+    # Actions - Employee Name
+    # ==============================
+
     def enter_employee_name(self, employee_name):
-        self.fill(self.employee_name_input, employee_name)
+        self.fill(
+            self.employee_name_input,
+            employee_name
+        )
+
+    # ==============================
+    # Actions - Employee ID
+    # ==============================
 
     def enter_employee_id(self, employee_id):
-        self.fill(self.employee_id_input, employee_id)
+        self.fill(
+            self.employee_id_input,
+            employee_id
+        )
+
+    # ==============================
+    # Actions - Supervisor Name
+    # ==============================
 
     def enter_supervisor_name(self, supervisor_name):
-        self.fill(self.supervisor_name_input, supervisor_name)
+        self.fill(
+            self.supervisor_name_input,
+            supervisor_name
+        )
+
+    # ==============================
+    # Actions - Employment Status
+    # ==============================
 
     def click_employment_status(self):
         self.click(self.employment_status_dropdown)
 
+    def select_employment_status(self, employment_status):
+        self.click_employment_status()
+
+        option = (
+            self.page.get_by_role("listbox")
+            .get_by_text(
+                employment_status,
+                exact=True
+            )
+        )
+
+        option.wait_for(state="visible")
+        option.click()
+
+    def get_employment_status_options(self):
+        self.click_employment_status()
+
+        options = (
+            self.page.get_by_role("listbox")
+            .locator("[role='option']")
+        )
+
+        options.first.wait_for(state="visible")
+
+        return [
+            option.strip()
+            for option in options.all_inner_texts()
+            if option.strip() not in ("-- Select --", "")
+        ]
+
+    def select_open_employment_status(self, employment_status):
+        option = (
+            self.page.get_by_role("listbox")
+            .get_by_text(
+                employment_status,
+                exact=True
+            )
+        )
+
+        option.wait_for(state="visible")
+        option.click()
+
+    # ==============================
+    # Actions - Include
+    # ==============================
+
     def click_include(self):
         self.click(self.include_dropdown)
+
+    def select_include(self, include_option):
+        self.click_include()
+
+        option = (
+            self.page.get_by_role("listbox")
+            .get_by_text(
+                include_option,
+                exact=True
+            )
+        )
+
+        self.click(option)
+
+    # ==============================
+    # Actions - Job Title
+    # ==============================
 
     def click_job_title(self):
         self.click(self.job_title_dropdown)
 
+    # ==============================
+    # Actions - Sub Unit
+    # ==============================
+
     def click_sub_unit(self):
         self.click(self.sub_unit_dropdown)
+
+    # ==============================
+    # Actions - Search & Reset
+    # ==============================
 
     def click_search(self):
         self.click(self.search_button)
@@ -157,7 +299,17 @@ class EmployeeListPage(BasePage):
     def click_reset(self):
         self.click(self.reset_button)
 
+    # ==============================
+    # Actions - Add Employee
+    # ==============================
+
+    def click_add(self):
+        self.add_button.click()
+
+    # ==============================
     # Actions - Search Workflows
+    # ==============================
+
     def search_by_employee_id(self, employee_id):
         self.enter_employee_id(employee_id)
         self.click_search()
@@ -166,38 +318,55 @@ class EmployeeListPage(BasePage):
         self.enter_employee_name(employee_name)
         self.click_search()
 
+        self.page.wait_for_load_state("networkidle")
+
+    # ==============================
     # Actions - Employee Table
+    # ==============================
+
     def select_employee(self, employee_name):
         employee_row = self.get_employee_row(employee_name)
+
         employee_row.locator(
             "input[type='checkbox']"
         ).check()
 
     def click_edit_employee(self, employee_name):
         employee_row = self.get_employee_row(employee_name)
+
         employee_row.locator(
             "button:has(i.bi-pencil-fill)"
         ).click()
 
     def click_delete_employee(self, employee_name):
         employee_row = self.get_employee_row(employee_name)
+
         employee_row.locator(
             "button:has(i.bi-trash)"
         ).click()
 
+    # ==============================
     # Actions - Pagination
+    # ==============================
+
     def go_to_page(self, page_number):
-        page_button = self.pagination.get_by_role(
-            "button",
-            name=str(page_number),
-            exact=True
+        page_button = (
+            self.pagination.get_by_role(
+                "button",
+                name=str(page_number),
+                exact=True
+            )
         )
+
         self.click(page_button)
 
     def go_to_next_page(self):
         self.click(self.next_page_button)
 
+    # ==============================
     # Getters - Search Form
+    # ==============================
+
     def get_employee_name(self):
         return self.employee_name_input.input_value()
 
@@ -207,11 +376,17 @@ class EmployeeListPage(BasePage):
     def get_supervisor_name(self):
         return self.supervisor_name_input.input_value()
 
+    # ==============================
     # Getters - Employee Table
+    # ==============================
+
     def get_employee_row(self, employee_name):
         return self.employee_rows.filter(
             has_text=employee_name
         )
+
+    def get_employee_name_suggestions(self):
+        return self.employee_name_suggestions
 
     def get_table_headers(self):
         return self.employee_table_headers.all_inner_texts()
@@ -219,20 +394,44 @@ class EmployeeListPage(BasePage):
     def get_employee_rows(self):
         return self.employee_rows
 
+    def get_first_employee_data(self):
+        first_row = self.employee_rows.first
+
+        employee_id = first_row.locator(
+            "[role='cell']"
+        ).nth(1).inner_text()
+
+        first_name = first_row.locator(
+            "[role='cell']"
+        ).nth(2).inner_text()
+
+        last_name = first_row.locator(
+            "[role='cell']"
+        ).nth(3).inner_text()
+
+        return {
+            "employee_id": employee_id,
+            "first_name": first_name,
+            "last_name": last_name,
+        }
+
+    # ==============================
     # Getters - Pagination
+    # ==============================
+
     def get_pagination_buttons(self):
         return self.pagination_buttons
 
+    # ==============================
     # Getters - Records Information
+    # ==============================
+
     def get_records_found(self):
         return self.records_found.inner_text()
 
+    # ==============================
     # Getters - Page Information
+    # ==============================
+
     def get_current_url(self):
         return self.page.url
-
-    def search_by_employee_name(self, employee_name):
-        self.enter_employee_name(employee_name)
-        self.click_search()
-
-        self.page.wait_for_load_state("networkidle")
