@@ -449,3 +449,27 @@ PASSWORD_STRENGTH_DATA = {
         "expected": "Strong",
     },
 }
+
+# ==========================================
+# Employee Search Test Data
+# ==========================================
+
+# Negative Test Data
+NON_EXISTING_EMPLOYEE_NAME = "ZZZ_Not_Exist_999"
+NON_EXISTING_EMPLOYEE_ID = "ZZZ999999"
+
+# Employment Status Test Data
+EMPLOYMENT_STATUSES = [
+    "Freelance",
+    "Full-Time Contract",
+    "Full-Time Permanent",
+    "Full-Time Probation",
+    "Part-Time Contract",
+    "Part-Time Internship",
+]
+
+# INCLUDE_OPTIONS Test Data
+INCLUDE_OPTIONS = [
+    "Current Employees Only",
+    "Current and Past Employees",
+]
