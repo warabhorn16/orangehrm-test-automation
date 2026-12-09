@@ -114,5 +114,44 @@ def add_employee_page(page):
     return add_employee_page
 
 @pytest.fixture
-def employee_list_page(add_employee_page):
-    return EmployeeListPage(add_employee_page.page)
+def employee_list_page(page):
+    page.goto(
+        BASE_URL + "/web/index.php/auth/login",
+        wait_until="domcontentloaded",
+        timeout=60000
+    )
+
+    login_page = LoginPage(page)
+
+    login_page.username_input.wait_for(
+        state="visible",
+        timeout=30000
+    )
+
+    login_page.enter_username("Admin")
+    login_page.enter_password("admin123")
+    login_page.click_login()
+
+    page.wait_for_url(
+        "**/dashboard/index",
+        timeout=30000
+    )
+
+    # Navigate to PIM
+    pim_link = page.get_by_role("link", name="PIM")
+    pim_link.click()
+
+    # Navigate to Employee List
+    employee_list_link = page.get_by_role(
+        "link", name="Employee List"
+    )
+    employee_list_link.click()
+
+    employee_list_page = EmployeeListPage(page)
+
+    employee_list_page.employee_rows.first.wait_for(
+        state="visible",
+        timeout=30000
+    )
+
+    return employee_list_page
