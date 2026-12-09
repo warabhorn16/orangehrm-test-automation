@@ -452,14 +452,8 @@ def test_TC019_add_employee_with_middle_name_three_whitespaces(add_employee_page
 # Add Employee - click_cancel
 # ==========================================
 
-def test_TC020_cancel_add_employee(
-    add_employee_page,
-    employee_list_page
-):
-    employee = get_test_data(
-        CANCEL_EMPLOYEE_DATA,
-        "CANCEL_EMP001"
-    )
+def test_TC020_cancel_add_employee(add_employee_page):
+    employee = get_test_data(CANCEL_EMPLOYEE_DATA, "CANCEL_EMP001")
 
     employee_full_name = (
         f"{employee['first_name']} "
@@ -475,25 +469,17 @@ def test_TC020_cancel_add_employee(
 
     add_employee_page.click_cancel()
 
-    expect(employee_list_page.page).to_have_url(
-        EMPLOYEE_LIST_URL
-    )
+    employee_list_page = EmployeeListPage(add_employee_page.page)
 
-    employee_list_page.search_by_employee_name(
+    expect(employee_list_page.page).to_have_url(EMPLOYEE_LIST_URL)
+
+    employee_list_page.search_by_employee_name(employee_full_name)
+
+    expect(employee_list_page.employee_name_input).to_have_value(
         employee_full_name
     )
-
-    expect(
-        employee_list_page.employee_name_input
-    ).to_have_value(employee_full_name)
-
-    expect(
-        employee_list_page.no_records_message
-    ).to_be_visible()
-
-    expect(
-        employee_list_page.employee_rows
-    ).to_have_count(0)
+    expect(employee_list_page.no_records_message).to_be_visible()
+    expect(employee_list_page.employee_rows).to_have_count(0)
 
 # ==========================================
 # Add Employee - Employee ID
@@ -756,3 +742,12 @@ def test_TC030_add_employee_with_duplicate_employee_id(
     expect(
         add_employee_page.success_message
     ).not_to_be_visible()
+
+def test_TC031_navigate_to_add_employee_page(employee_list_page):
+
+    employee_list_page.click_add()
+
+    expect(employee_list_page.page).to_have_url(ADD_EMPLOYEE_URL)
+
+    add_employee_page = AddEmployeePage(employee_list_page.page)
+    expect(add_employee_page.page_heading).to_be_visible()
