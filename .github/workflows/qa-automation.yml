@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-      - feature/search-employee
 
   pull_request:
     branches:
