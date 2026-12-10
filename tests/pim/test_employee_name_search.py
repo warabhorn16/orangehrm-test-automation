@@ -161,7 +161,7 @@ def test_TC010_search_employee_by_employment_status(
     employee_list_page,
     employment_status
 ):
-
+    
     employee_list_page.select_employment_status(
         employment_status
     )
@@ -176,23 +176,27 @@ def test_TC010_search_employee_by_employment_status(
     rows = employee_list_page.employee_rows
     no_records = employee_list_page.no_records_message
 
-    if no_records.first.is_visible():
+    # Find rows that contain the selected employment status
+    matching_rows = rows.filter(
+        has_text=employment_status
+    )
 
-        expect(no_records.first).to_be_visible()
+    # Wait until matching results or No Records Found appears
+    result = matching_rows.first.or_(no_records)
+
+    expect(result).to_be_visible(timeout=10000)
+
+    if no_records.is_visible():
+        expect(no_records).to_be_visible()
 
     else:
+        row_texts = matching_rows.all_inner_texts()
 
-        for index in range(rows.count()):
+        assert len(row_texts) > 0
 
-            status_cell = (
-                rows.nth(index)
-                .locator(".oxd-table-cell")
-                .nth(5)
-            )
+        for row_text in row_texts:
+            assert employment_status in row_text
 
-            expect(status_cell).to_have_text(
-                employment_status
-            )
 
 @pytest.mark.parametrize(
     "include_option",

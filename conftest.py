@@ -121,21 +121,23 @@ def employee_list_page(page):
         timeout=60000
     )
 
-    login_page = LoginPage(page)
+    # Check whether login is required
+    if "/auth/login" in page.url:
+        login_page = LoginPage(page)
 
-    login_page.username_input.wait_for(
-        state="visible",
-        timeout=30000
-    )
+        login_page.username_input.wait_for(
+            state="visible",
+            timeout=30000
+        )
 
-    login_page.enter_username("Admin")
-    login_page.enter_password("admin123")
-    login_page.click_login()
+        login_page.enter_username("Admin")
+        login_page.enter_password("admin123")
+        login_page.click_login()
 
-    page.wait_for_url(
-        "**/dashboard/index",
-        timeout=30000
-    )
+        page.wait_for_url(
+            "**/dashboard/index",
+            timeout=30000
+        )
 
     # Navigate to PIM
     pim_link = page.get_by_role("link", name="PIM")
