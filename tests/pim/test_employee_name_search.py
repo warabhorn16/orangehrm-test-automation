@@ -1,6 +1,6 @@
 import pytest
 from playwright.sync_api import expect
-from test_data.employee_data import NON_EXISTING_EMPLOYEE_NAME ,NON_EXISTING_EMPLOYEE_ID ,EMPLOYMENT_STATUSES ,INCLUDE_OPTIONS
+from test_data.pim.employee_data import NON_EXISTING_EMPLOYEE_NAME ,NON_EXISTING_EMPLOYEE_ID ,EMPLOYMENT_STATUSES ,INCLUDE_OPTIONS
 
 
 def test_TC001_search_employee_by_existing_name(employee_list_page):

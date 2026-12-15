@@ -7,7 +7,7 @@ import re
 
 from config.settings import PERSONAL_DETAILS_URL_PATTERN
 
-from test_data.employee_data import (
+from test_data.pim.employee_data import (
     CREATE_LOGIN_DETAILS_DATA,
     PASSWORD_STRENGTH_DATA,
     VALID_EMPLOYEE_DATA,
