@@ -345,6 +345,15 @@ class EmployeeListPage(BasePage):
             "button:has(i.bi-trash)"
         ).click()
 
+    def open_first_employee(self):
+        first_row = self.employee_rows.first
+
+        edit_button = first_row.locator(
+            "button:has(i.bi-pencil-fill)"
+        )
+
+        edit_button.click()
+
     # ==============================
     # Actions - Pagination
     # ==============================

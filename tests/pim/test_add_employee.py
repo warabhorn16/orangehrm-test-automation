@@ -5,7 +5,7 @@ from config.settings import ADD_EMPLOYEE_URL, EMPLOYEE_LIST_URL
 from pages.pim.add_employee_page import AddEmployeePage
 from config.settings import BASE_URL
 
-from test_data.employee_data import (
+from test_data.pim.employee_data import (
     VALID_EMPLOYEE_DATA,
     INVALID_EMPLOYEE_DATA,
     BOUNDARY_EMPLOYEE_DATA,
