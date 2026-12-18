@@ -87,19 +87,16 @@ class EmployeeListPage(BasePage):
 
         # Search & Reset Buttons
         self.search_button = page.get_by_role(
-            "button",
-            name="Search"
+            "button", name="Search"
         )
 
         self.reset_button = page.get_by_role(
-            "button",
-            name="Reset"
+            "button", name="Reset"
         )
 
         # Add Button
         self.add_button = page.get_by_role(
-            "button",
-            name="Add"
+            "button", name="Add"
         )
 
         # ==============================
@@ -122,6 +119,38 @@ class EmployeeListPage(BasePage):
 
         self.employee_checkboxes = (
             self.employee_rows.locator("input[type='checkbox']")
+        )
+
+        self.select_all_checkbox = page.locator(
+            ".oxd-table-header .oxd-checkbox-wrapper label"
+        )
+
+        # ==============================
+        # Locators - Delete Employee
+        # ==============================
+
+        self.delete_selected_button = page.get_by_role(
+            "button", name="Delete Selected"
+        )
+
+        # ==============================
+        # Locators - Delete Confirmation Dialog
+        # ==============================
+
+        self.delete_confirmation_dialog = page.locator(
+            ".orangehrm-dialog-popup"
+        )
+
+        self.cancel_delete_button = (
+            self.delete_confirmation_dialog.get_by_role(
+                "button", name="No, Cancel"
+            )
+        )
+
+        self.confirm_delete_button = (
+            self.delete_confirmation_dialog.get_by_role(
+                "button", name="Yes, Delete"
+            )
         )
 
         # ==============================
@@ -354,6 +383,35 @@ class EmployeeListPage(BasePage):
 
         edit_button.click()
 
+    def select_first_employee(self):
+        first_row = self.employee_rows.first
+
+        checkbox_label = first_row.locator(
+            "label"
+        )
+
+        checkbox_label.click()
+
+    def click_select_all_checkbox(self):
+        self.select_all_checkbox.click()
+
+    # ==============================
+    # Actions - Delete Employee
+    # ==============================
+
+    def click_delete_selected(self):
+        self.delete_selected_button.click()
+
+    # ==============================
+    # Actions - Delete Confirmation Dialog
+    # ==============================
+
+    def cancel_delete_employee(self):
+        self.cancel_delete_button.click()
+
+    def confirm_delete_employee(self):
+        self.confirm_delete_button.click()
+
     # ==============================
     # Actions - Pagination
     # ==============================
@@ -405,24 +463,28 @@ class EmployeeListPage(BasePage):
 
     def get_first_employee_data(self):
         first_row = self.employee_rows.first
+        cells = first_row.locator("[role='cell']")
 
-        employee_id = first_row.locator(
-            "[role='cell']"
-        ).nth(1).inner_text()
-
-        first_name = first_row.locator(
-            "[role='cell']"
-        ).nth(2).inner_text()
-
-        last_name = first_row.locator(
-            "[role='cell']"
-        ).nth(3).inner_text()
+        employee_name = cells.nth(1).inner_text()
+        employee_id = cells.nth(2).inner_text()
 
         return {
+            "employee_name": employee_name,
             "employee_id": employee_id,
-            "first_name": first_name,
-            "last_name": last_name,
         }
+
+    def debug_first_employee_row(self):
+        first_row = self.employee_rows.first
+
+        print("\n===== FIRST EMPLOYEE ROW =====")
+        print(first_row.inner_text())
+
+        print("\n===== CHECKBOX HTML =====")
+        print(
+            first_row.locator(
+                "div.oxd-checkbox-wrapper"
+            ).inner_html()
+        )
 
     # ==============================
     # Getters - Pagination
